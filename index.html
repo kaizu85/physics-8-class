@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Физика 8 класс — Все 62 параграфа</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <div class="logo">⚛️ PhysicsHub</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="#chapters">Разделы</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <h1>🔬 ФИЗИКА 8 КЛАСС</h1>
+        <p>Полный курс физики углублённого уровня. 62 параграфа с подробными объяснениями, формулами и примерами!</p>
+    </section>
+
+    <div class="chapters-container" id="chapters">
+        <!-- Глава 1 -->
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>🔥 ГЛАВА 1: ТЕПЛОВЫЕ ЯВЛЕНИЯ</h2>
+                <p>§1 — §26</p>
+            </div>
+            <div class="paragraphs-grid" id="chapter1"></div>
+        </div>
+
+        <!-- Глава 2 -->
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>⚡ ГЛАВА 2: ЭЛЕКТРИЧЕСКИЕ ЯВЛЕНИЯ</h2>
+                <p>§27 — §50</p>
+            </div>
+            <div class="paragraphs-grid" id="chapter2"></div>
+        </div>
+
+        <!-- Глава 3 -->
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2>🧲 ГЛАВА 3: ЭЛЕКТРОМАГНИТНЫЕ ЯВЛЕНИЯ</h2>
+                <p>§51 — §62</p>
+            </div>
+            <div class="paragraphs-grid" id="chapter3"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 PhysicsHub — Физика 8 класс создатель Северов Константин</p>
+    </footer>
+
+    <script src="content.js"></script>
+    <script>
+        // Generate paragraph cards
+        function generateParagraphs() {
+            const chapter1 = document.getElementById('chapter1');
+            const chapter2 = document.getElementById('chapter2');
+            const chapter3 = document.getElementById('chapter3');
+
+            // Chapter 1: §§1-26
+            for (let i = 1; i <= 26; i++) {
+                const card = createParagraphCard(i);
+                chapter1.appendChild(card);
+            }
+
+            // Chapter 2: §§27-50
+            for (let i = 27; i <= 50; i++) {
+                const card = createParagraphCard(i);
+                chapter2.appendChild(card);
+            }
+
+            // Chapter 3: §§51-62
+            for (let i = 51; i <= 62; i++) {
+                const card = createParagraphCard(i);
+                chapter3.appendChild(card);
+            }
+        }
+
+        function createParagraphCard(num) {
+            const data = paragraphsData[num];
+            const card = document.createElement('a');
+            card.className = 'paragraph-card';
+            card.href = `paragraph.html?id=${num}`;
+            card.innerHTML = `
+                <span class="paragraph-number">§${num}</span>
+                <h3>${data.title}</h3>
+                <p>${data.shortDesc}</p>
+            `;
+            return card;
+        }
+
+        generateParagraphs();
+    </script>
+</body>
+</html>

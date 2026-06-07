@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Физика 8 класс — Параграф</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .paragraph-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 6rem 2rem 2rem;
+        }
+
+        .paragraph-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: rgba(26, 26, 46, 0.6);
+            border-radius: 20px;
+            border: 1px solid rgba(168, 85, 247, 0.3);
+        }
+
+        .paragraph-number {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .paragraph-title {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #fff, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 1rem 0;
+        }
+
+        .paragraph-description {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .content-section {
+            background: rgba(26, 26, 46, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .content-section h2 {
+            color: var(--primary);
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid rgba(168, 85, 247, 0.3);
+        }
+
+        .content-section h3 {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin: 1.5rem 0 1rem;
+        }
+
+        .content-section p, .content-section ul, .content-section ol {
+            color: var(--text);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .content-section ul, .content-section ol {
+            padding-left: 2rem;
+        }
+
+        .content-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .formula {
+            background: rgba(6, 182, 212, 0.1);
+            border-left: 4px solid var(--secondary);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 10px 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1.2rem;
+            color: var(--secondary);
+            overflow-x: auto;
+        }
+
+        .example {
+            background: rgba(168, 85, 247, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .example strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-box {
+            background: rgba(236, 72, 153, 0.1);
+            border: 1px solid var(--accent);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .info-box h3 {
+            color: var(--accent);
+            margin-top: 0;
+        }
+
+        .key-formulas, .key-terms, .practice-questions {
+            background: rgba(26, 26, 46, 0.6);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 1px solid rgba(168, 85, 247, 0.3);
+        }
+
+        .key-formulas h2, .key-terms h2, .practice-questions h2 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .key-formulas ul, .key-terms ul, .practice-questions ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .key-formulas li, .key-terms li, .practice-questions li {
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            background: rgba(168, 85, 247, 0.1);
+            border-radius: 8px;
+            border-left: 3px solid var(--primary);
+        }
+
+        .key-formulas code {
+            font-family: 'Courier New', monospace;
+            color: var(--secondary);
+            font-size: 1.1rem;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin: 2rem 0;
+            gap: 1rem;
+        }
+
+        .nav-button {
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.4);
+        }
+
+        .nav-button.secondary {
+            background: transparent;
+            border: 2px solid var(--primary);
+        }
+
+        .nav-button.secondary:hover {
+            background: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            .paragraph-container {
+                padding: 5rem 1rem 1rem;
+            }
+
+            .paragraph-title {
+                font-size: 1.5rem;
+            }
+
+            .content-section {
+                padding: 1.5rem;
+            }
+
+            .formula {
+                font-size: 1rem;
+                padding: 1rem;
+            }
+
+            .navigation-buttons {
+                flex-direction: column;
+            }
+
+            .nav-button {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">⚛️ PhysicsHub</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="index.html#chapters">Все параграфы</a></li>
+        </ul>
+    </nav>
+
+    <div class="paragraph-container">
+        <div class="navigation-buttons">
+            <a href="index.html" class="nav-button secondary">← Назад к списку</a>
+            <div id="navParagraphs" style="display: flex; gap: 0.5rem;">
+                <a id="prevParagraph" href="#" class="nav-button secondary" style="display: none;">← Пред.</a>
+                <a id="nextParagraph" href="#" class="nav-button secondary" style="display: none;">След. →</a>
+            </div>
+        </div>
+
+        <div class="paragraph-header">
+            <div id="paragraphNumber" class="paragraph-number"></div>
+            <h1 id="paragraphTitle" class="paragraph-title"></h1>
+            <p id="paragraphDescription" class="paragraph-description"></p>
+        </div>
+
+        <div id="paragraphContent">
+            <!-- Content will be loaded here -->
+        </div>
+
+        <div id="keyFormulasSection" class="key-formulas" style="display: none;">
+            <h2>📐 Ключевые формулы:</h2>
+            <ul id="keyFormulasList"></ul>
+        </div>
+
+        <div id="keyTermsSection" class="key-terms" style="display: none;">
+            <h2>📖 Ключевые термины:</h2>
+            <ul id="keyTermsList"></ul>
+        </div>
+
+        <div id="practiceSection" class="practice-questions" style="display: none;">
+            <h2>❓ Вопросы для самопроверки:</h2>
+            <ul id="practiceList"></ul>
+        </div>
+
+        <div class="navigation-buttons" style="margin-top: 3rem;">
+            <a id="prevParagraphBottom" href="#" class="nav-button secondary" style="display: none;">← Предыдущий параграф</a>
+            <a id="nextParagraphBottom" href="#" class="nav-button" style="display: none;">Следующий параграф →</a>
+        </div>
+    </div>
+
+    <footer style="text-align: center; padding: 2rem; color: var(--text-muted); margin-top: 3rem; border-top: 1px solid rgba(168, 85, 247, 0.2);">
+        <p>© 2026 PhysicsHub — Физика 8 класс</p>
+    </footer>
+
+    <script src="content.js"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const paragraphId = parseInt(urlParams.get('id'));
+
+        function loadParagraph() {
+            if (!paragraphId || !paragraphsData[paragraphId]) {
+                document.getElementById('paragraphTitle').textContent = 'Параграф не найден';
+                document.getElementById('paragraphDescription').textContent = '';
+                document.getElementById('paragraphContent').innerHTML = '<div class="info-box"><p>К сожалению, такой параграф не существует. Пожалуйста, выберите другой параграф из списка.</p></div>';
+                return;
+            }
+
+            const data = paragraphsData[paragraphId];
+            
+            // Заголовок
+            document.getElementById('paragraphNumber').textContent = `§${paragraphId}`;
+            document.getElementById('paragraphTitle').textContent = data.title;
+            document.getElementById('paragraphDescription').textContent = data.shortDesc;
+            
+            // Контент
+            document.getElementById('paragraphContent').innerHTML = data.fullContent;
+
+            // Ключевые формулы
+            if (data.keyFormulas && data.keyFormulas.length > 0) {
+                const formulasList = document.getElementById('keyFormulasList');
+                formulasList.innerHTML = data.keyFormulas.map(f => `<li><code>${f}</code></li>`).join('');
+                document.getElementById('keyFormulasSection').style.display = 'block';
+            } else {
+                document.getElementById('keyFormulasSection').style.display = 'none';
+            }
+
+            // Ключевые термины
+            if (data.keyTerms && data.keyTerms.length > 0) {
+                const termsList = document.getElementById('keyTermsList');
+                termsList.innerHTML = data.keyTerms.map(t => `<li>${t}</li>`).join('');
+                document.getElementById('keyTermsSection').style.display = 'block';
+            } else {
+                document.getElementById('keyTermsSection').style.display = 'none';
+            }
+
+            // Вопросы для самопроверки
+            if (data.practiceQuestions && data.practiceQuestions.length > 0) {
+                const practiceList = document.getElementById('practiceList');
+                practiceList.innerHTML = data.practiceQuestions.map(q => `<li>${q}</li>`).join('');
+                document.getElementById('practiceSection').style.display = 'block';
+            } else {
+                document.getElementById('practiceSection').style.display = 'none';
+            }
+
+            // Навигация между параграфами
+            updateNavigation();
+
+            // Прокрутка наверх
+            window.scrollTo(0, 0);
+        }
+
+        function updateNavigation() {
+            const prevBtn = document.getElementById('prevParagraph');
+            const nextBtn = document.getElementById('nextParagraph');
+            const prevBtnBottom = document.getElementById('prevParagraphBottom');
+            const nextBtnBottom = document.getElementById('nextParagraphBottom');
+
+            if (paragraphId > 1) {
+                const prevUrl = `paragraph.html?id=${paragraphId - 1}`;
+                prevBtn.href = prevUrl;
+                prevBtnBottom.href = prevUrl;
+                prevBtn.style.display = 'inline-flex';
+                prevBtnBottom.style.display = 'inline-flex';
+            } else {
+                prevBtn.style.display = 'none';
+                prevBtnBottom.style.display = 'none';
+            }
+
+            if (paragraphId < 62) {
+                const nextUrl = `paragraph.html?id=${paragraphId + 1}`;
+                nextBtn.href = nextUrl;
+                nextBtnBottom.href = nextUrl;
+                nextBtn.style.display = 'inline-flex';
+                nextBtnBottom.style.display = 'inline-flex';
+            } else {
+                nextBtn.style.display = 'none';
+                nextBtnBottom.style.display = 'none';
+            }
+        }
+
+        // Загрузка параграфа при загрузке страницы
+        document.addEventListener('DOMContentLoaded', loadParagraph);
+    </script>
+</body>
+</html>
